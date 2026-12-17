@@ -20,9 +20,8 @@
   <section class="metrics" aria-label="사육 현황"><article><small>등록 시군</small><strong id="districts">—</strong></article><article><small>한우</small><strong id="hanwoo">—</strong></article><article><small>육우</small><strong id="beef">—</strong></article></section>
   <section id="map-section" class="panel">
     <div class="heading"><div><h2>전국 사육 분포</h2><p id="source" aria-live="polite">사육 자료를 불러오는 중입니다.</p></div><button type="button" id="locate" class="secondary">내 위치 기준 선택</button></div>
-    <div class="controls"><select id="province" aria-label="시도"></select><input id="search" type="search" placeholder="시군 검색" aria-label="시군 검색"><select id="mode" aria-label="지도 표시 방식"><option value="both">히트맵 + 마커</option><option value="heat">히트맵</option><option value="markers">마커</option></select></div>
+    <div class="controls"><select id="province" aria-label="시도"></select><input id="search" type="search" placeholder="시군 검색" aria-label="시군 검색"><select id="district" aria-label="시군 선택"><option value="">시군 선택</option></select><select id="mode" aria-label="지도 표시 방식"><option value="both">히트맵 + 마커</option><option value="heat">히트맵</option><option value="markers">마커</option></select></div>
     <div id="map" aria-label="시군 사육 분포 지도"></div>
-    <div id="chips" class="chips" aria-label="시군 선택"></div>
     <p id="geo-status" role="status"></p>
   </section>
   <section class="charts" aria-label="사육 현황 차트">

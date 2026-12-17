@@ -80,14 +80,9 @@ function render() {
   }
   bars($('province-chart'),[...groups.values()]);
   bars($('top-chart'),data.toSorted((a,b) => b.total_heads-a.total_heads).slice(0,8).map(r => ({name:r.district,h:r.hanwoo_heads,b:r.beef_heads})));
-  $('chips').replaceChildren(...data.map(r => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = r.district;
-    button.setAttribute('aria-pressed',r === selected);
-    button.onclick = () => choose(r,true);
-    return button;
-  }));
+  $('district').replaceChildren(new Option('시군 선택',''), ...data.map(r =>
+    new Option(r.province + ' ' + r.district, String(regions.indexOf(r)))));
+  $('district').value = data.includes(selected) ? String(regions.indexOf(selected)) : '';
   drawMap(data);
 }
 if (globalThis.L) {
@@ -95,6 +90,9 @@ if (globalThis.L) {
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 } else $('map').textContent = '지도 라이브러리를 불러오지 못했습니다.';
 for (const id of ['province','search','mode']) $(id).addEventListener('input',render);
+$('district').addEventListener('change',event => {
+  if (event.target.value !== '') choose(regions[Number(event.target.value)],true);
+});
 $('locate').onclick = () => {
   if (!navigator.geolocation) { $('geo-status').textContent = '현재 환경에서는 위치 기능을 사용할 수 없습니다.'; return; }
   $('geo-status').textContent = '현재 위치를 확인하는 중입니다.';
