@@ -3,6 +3,6 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {"directory":"./public","binding":"ASSETS","html_handling":"none","run_worker_first":["/","/api/*","/admin"]},
-  "d1_databases": [{"binding":"DB","database_name":"livestock-db","database_id":"00000000-0000-0000-0000-000000000000"}],
+  "d1_databases": [{"binding":"DB","database_name":"livestock-db","database_id":"3fb59232-3c90-45e7-8b00-488ac04f7a03"}],
   "rules": [{"type":"Text","globs":["**/*.sql"],"fallthrough":true}]
 }
