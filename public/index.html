@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AegisFarm KR · 가축 방역 계획</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/">AegisFarm <b>KR</b></a><nav><a href="#map-section">전국 현황</a><a href="#planning">계획 계산기</a><a class="pill" href="/admin">데이터 수집 / 업로드</a></nav></header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">가축 방역 대시보드</p>
+    <h1>지역별 사육 현황과<br><span>방역 물량 계획</span></h1>
+    <p>국내 한우·육우 현황을 지도에서 살펴보고 계획 물량을 계산하세요.</p>
+  </section>
+  <section class="metrics" aria-label="사육 현황"><article><small>등록 시군</small><strong id="districts">—</strong></article><article><small>한우</small><strong id="hanwoo">—</strong></article><article><small>육우</small><strong id="beef">—</strong></article></section>
+  <section id="map-section" class="panel">
+    <div class="heading"><div><h2>전국 사육 분포</h2><p id="source" aria-live="polite">사육 자료를 불러오는 중입니다.</p></div><button type="button" id="locate" class="secondary">내 위치 기준 선택</button></div>
+    <div class="controls"><select id="province" aria-label="시도"></select><input id="search" type="search" placeholder="시군 검색" aria-label="시군 검색"><select id="mode" aria-label="지도 표시 방식"><option value="both">히트맵 + 마커</option><option value="heat">히트맵</option><option value="markers">마커</option></select></div>
+    <div id="map" aria-label="시군 사육 분포 지도"></div>
+    <div id="chips" class="chips" aria-label="시군 선택"></div>
+    <p id="geo-status" role="status"></p>
+  </section>
+  <section class="charts" aria-label="사육 현황 차트">
+    <article class="panel"><h2>시도별 사육 두수</h2><p class="legend"><i></i>한우 <i></i>육우</p><div id="province-chart"></div></article>
+    <article class="panel"><h2>축종 비중</h2><div id="donut" class="donut"><strong id="share">—</strong></div><p class="center legend"><i></i>한우 <i></i>육우</p></article>
+    <article class="panel"><h2>사육 두수 상위 8개 시군</h2><div id="top-chart"></div></article>
+  </section>
+  <section id="planning" class="panel">
+    <h2>방역 물량 계산기</h2><p id="selected" aria-live="polite">지도에서 시군을 선택하세요.</p>
+    <div class="controls"><button type="button" class="secondary preset" data-disease="FMD">구제역 시나리오</button><button type="button" class="secondary preset" data-disease="LSD">럼피스킨병 시나리오</button></div>
+    <form id="calculate">
+      <div class="form-grid">
+        <label>질병<select name="disease"><option value="FMD">구제역</option><option value="LSD">럼피스킨병</option></select></label>
+        <label>발생 농가 수<input name="farms" type="number" min="0" value="0" required></label>
+        <label>살처분 계획 두수<input name="cull" type="number" min="0" value="0" required></label>
+        <label>접종 계획 두수<input name="target" type="number" min="0" value="0" required></label>
+        <label>두당 도즈<input name="multiplier" type="number" min="1" value="1" required></label>
+        <label>바이알당 도즈<input name="perVial" type="number" min="1" placeholder="제품 규격 입력" required></label>
+        <label>바이알 단가 (원)<input name="unitPrice" type="number" min="0" value="0" required></label>
+        <label>농가당 투입 인원<input name="staff" type="number" min="0" value="0" required></label>
+        <label>농가당 소독약 (L)<input name="disinfectant" type="number" min="0" step="0.1" value="0" required></label>
+      </div>
+      <button type="submit">계획 물량 계산</button>
+    </form>
+    <div id="result" role="status"></div>
+  </section>
+  <section class="panel"><h2>방역 관련 뉴스</h2><ul id="news"><li>뉴스를 불러오는 중입니다.</li></ul></section>
+</main>
+<footer><a class="brand" href="/">AegisFarm <b>KR</b></a><p>자료 출처 <a href="https://data.mafra.go.kr/">농식품 공공데이터포털</a> · <a href="https://www.lhca.or.kr/">가축위생방역지원본부</a> · <a href="https://open-meteo.com/">Open-Meteo / CAMS</a></p></footer>
+</body>
+</html>

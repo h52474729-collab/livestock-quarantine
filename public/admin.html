@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AegisFarm KR · 관리자</title><link rel="stylesheet" href="/style.css"><script type="module" src="/admin.js"></script></head>
+<body>
+<header class="nav"><a class="brand" href="/">AegisFarm <b>KR</b></a><a href="/">대시보드</a></header>
+<main>
+  <h1>데이터 관리</h1>
+  <p id="status" role="status"></p>
+  <section class="panel" id="lock"><h2>관리자 로그인</h2>
+    <form id="login" class="controls"><label>비밀번호<input name="password" type="password" autocomplete="current-password" required></label><button>로그인</button></form>
+  </section>
+  <div id="dashboard" hidden>
+    <section class="panel">
+      <h2>데이터 수집 / 업로드</h2>
+      <form id="csv">
+        <div class="form-grid"><label>CSV 파일<input name="file" type="file" accept=".csv,text/csv" required></label><label>기준년월 열이 없을 때<input name="period" type="month"></label></div>
+        <button>CSV 적재</button>
+      </form>
+      <form id="mafra">
+        <div class="form-grid">
+          <label>API 키<input name="apiKey" type="password" autocomplete="off" placeholder="서버에 설정된 경우 생략"></label>
+          <label>Grid ID<input name="grid" required placeholder="Grid_…"></label>
+          <label>축종<select name="mode"><option value="both">한우·육우</option><option value="hanwoo">한우</option><option value="beef">육우</option></select></label>
+          <label>기준년월 열이 없을 때<input name="period" type="month"></label>
+        </div>
+        <label>열 매핑 JSON (선택)<textarea name="mapping" rows="2" placeholder='{"province":"SIDO_NM","district":"SIGUN_NM"}'></textarea></label>
+        <div class="controls"><button>MAFRA 수집</button></div>
+      </form>
+    </section>
+    <section class="panel"><h2>유지 관리</h2><div class="controls"><button id="reseed" class="secondary">시연 데이터 누락 지역 추가</button><button id="collect-weather">주요 거점 기상 수집</button></div></section>
+    <div id="tables"></div>
+  </div>
+</main>
+</body>
+</html>
