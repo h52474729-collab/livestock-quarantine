@@ -26,7 +26,7 @@ async function authorized(request, env) {
     Uint8Array.from(cookie[2].match(/../g), byte => parseInt(byte, 16)), encoder.encode('session:' + cookie[1]));
 }
 async function fetchData(url, format = 'json') {
-  const response = await fetch(url, { redirect:'error', signal:AbortSignal.timeout(8000) });
+  const response = await fetch(url, { redirect:'manual', signal:AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error('외부 데이터 요청에 실패했습니다.');
   return response[format]();
 }
