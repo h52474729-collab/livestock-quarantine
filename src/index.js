@@ -25,8 +25,8 @@ async function authorized(request, env) {
   return crypto.subtle.verify('HMAC', await key(env.ADMIN_PASSWORD),
     Uint8Array.from(cookie[2].match(/../g), byte => parseInt(byte, 16)), encoder.encode('session:' + cookie[1]));
 }
-async function fetchData(url, format = 'json') {
-  const response = await fetch(url, { redirect:'manual', signal:AbortSignal.timeout(8000) });
+async function fetchData(url, format = 'json', redirect = 'manual') {
+  const response = await fetch(url, { redirect, signal:AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error('외부 데이터 요청에 실패했습니다.');
   return response[format]();
 }
@@ -151,7 +151,7 @@ export default {
         return json({cull,doses,vials,budget:vials*unitPrice,neighbors,weather:region.lat == null ? null : (await weather([region]))[0]});
       }
       if (path === '/api/news' && method === 'GET') {
-        const rss = await fetchData('https://news.google.com/rss/search?q=' + encodeURIComponent('구제역 OR 럼피스킨병') + '&hl=ko&gl=KR&ceid=KR:ko','text');
+        const rss = await fetchData('https://news.google.com/rss/search?q=' + encodeURIComponent('구제역 OR 럼피스킨병') + '&hl=ko&gl=KR&ceid=KR:ko','text','follow');
         return json([...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,6).map(([,item]) => ({
           title:item.match(/<title>(.*?)<\/title>/s)?.[1], link:item.match(/<link>(.*?)<\/link>/s)?.[1],
           date:item.match(/<pubDate>(.*?)<\/pubDate>/s)?.[1]
